@@ -2330,11 +2330,11 @@ def normalizar_registros(registros):
         nomes_colunas = {normalizar_cabecalho(chave): chave for chave in linha}
         sinonimos = {
             'exercicio_lei': ('exercicio lei', 'exercicio', 'ano'),
-            'lei_numero': ('lei numero', 'lei ordinaria', 'lei l', 'lei', 'numero da lei', 'numero do lei'),
+            'lei_numero': ('lei numero', 'lei ordinaria', 'lei l', 'lei', 'numero da lei', 'numero da lei'),
             'data_elaboracao': ('data elaboracao', 'data'),
             'orgao_elaboracao': ('orgao elaboracao', 'elaboracao', 'orgao'),
             'processo_sei': ('processo sei', 'sei'),
-            'link_lei': ('link do lei', 'link lei', 'link'),
+            'link_lei': ('link da lei', 'link lei', 'link'),
             'complemento_informacoes': ('complemento informacoes', 'complemento'),
             'assunto_lei': ('assunto lei', 'assunto'),
             'source_key': ('source key', 'chave origem', 'chave original'),
@@ -2418,7 +2418,7 @@ def carregar_planilha():
             'orgao_elaboracao': encontrar_coluna('Elaboracao', 'Orgao Elaboracao'),
             'processo_sei': encontrar_coluna('Processo SEI'),
             'link_lei': encontrar_coluna('Link das leis em PDF', 'Link da Lei', 'Link Lei', 'Link'),
-            'assunto_lei': encontrar_coluna('Assunto', 'Assunto do Lei'),
+            'assunto_lei': encontrar_coluna('Assunto', 'Assunto da Lei'),
             'complemento_informacoes': encontrar_coluna(inicio='Complemento'),
         }
         resultado = pd.DataFrame(index=df.index)
@@ -2426,7 +2426,7 @@ def carregar_planilha():
             resultado[campo] = df[coluna] if coluna else ''
     else:
         # Exportações da planilha podem vir sem a linha de cabeçalho. As
-        # posições oficiais são Ano, Lei L, Data, Assunto, Elaboração e Link.
+        # posições oficiais são Ano, Lei, Data, Assunto, Elaboração e Link.
         df = pd.read_csv(io.StringIO(tsv_texto), sep='\t', dtype=str, keep_default_na=False, header=None)
         resultado = pd.DataFrame({
             'exercicio_lei': df.iloc[:, 0] if df.shape[1] > 0 else '',
@@ -2787,7 +2787,7 @@ def main_page():
             },
             {
                 'name': 'assunto_lei',
-                'label': 'Assunto do Lei',
+                'label': 'Assunto da Lei',
                 'field': 'assunto_lei',
                 'align': 'left',
                 'style': 'min-width: 320px; max-width: 520px; white-space: normal; overflow-wrap: anywhere;',
@@ -2811,7 +2811,7 @@ def main_page():
             },
             {
                 'name': 'link_lei',
-                'label': 'Link do Lei',
+                'label': 'Link da Lei',
                 'field': 'link_lei',
                 'align': 'center',
                 'style': 'min-width: 115px; width: 120px;',
@@ -2908,7 +2908,7 @@ def main_page():
             ui.label('Cadastrar ou editar lei').classes('text-xl font-bold mb-4 text-blue-900')
 
             in_exercicio = ui.input('Ano (Exercício)', placeholder='Ex: 2026').classes('w-full')
-            in_numero = ui.input('Número do Lei "G"', placeholder='Ex: 105').classes('w-full')
+            in_numero = ui.input('Número da Lei, placeholder='Ex: 105').classes('w-full')
             in_data = ui.input('Data (DD/MM/AAAA)', placeholder='Ex: 14/10/2026').classes('w-full')
             in_orgao = ui.input(
                 'Órgão de Elaboração',
